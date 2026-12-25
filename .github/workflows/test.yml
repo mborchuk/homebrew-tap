@@ -1,0 +1,37 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      FORMULA: mborchuk/tap/ai-filesystem-access
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: find Homebrew
+        run: |
+          [ -x /home/linuxbrew/.linuxbrew/bin/brew ] && echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH" || true
+      # Pull requests test the proposed formula. On main nothing is tapped, so the
+      # install below fetches the published tap, as it does for a user.
+      - name: tap this checkout
+        if: github.event_name == 'pull_request'
+        run: |
+          git checkout -B ci
+          brew tap mborchuk/tap "$GITHUB_WORKSPACE"
+      - run: brew style Formula/ai-filesystem-access.rb
+      - run: brew install "$FORMULA"
+      - run: brew test "$FORMULA"
