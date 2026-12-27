@@ -2,28 +2,28 @@
 class AiFilesystemAccess < Formula
   desc "Policy-controlled local file access for AI assistants over MCP"
   homepage "https://github.com/mborchuk/ai-filesystem-access"
-  version "0.4.1"
+  version "0.5.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.4.1/ai-filesystem-access_0.4.1_darwin_arm64.tar.gz"
-      sha256 "d801374da27636a113131d7a73fc4cbb773453cade2e679430f709d1e6306d74"
+      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.5.0/ai-filesystem-access_0.5.0_darwin_arm64.tar.gz"
+      sha256 "ebf0fb41b792936266780f10e7307fb48dd536124e144c3957311485717f229b"
     end
     on_intel do
-      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.4.1/ai-filesystem-access_0.4.1_darwin_amd64.tar.gz"
-      sha256 "bca95bc241ba8c1954de15c59ba53da102d43b54b3ce8621ec0b0905a9a73ae4"
+      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.5.0/ai-filesystem-access_0.5.0_darwin_amd64.tar.gz"
+      sha256 "3acbb99398a4233718ecf35a05e655193d36798e09119e63a2f2b92b843c7c00"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.4.1/ai-filesystem-access_0.4.1_linux_arm64.tar.gz"
-      sha256 "3e740b7a75858b25f13364b06a36ba05cadde68304051456d151e4d5ee279abd"
+      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.5.0/ai-filesystem-access_0.5.0_linux_arm64.tar.gz"
+      sha256 "8ac320b7a261a368034f28e328d2e131dc0c1a7ca63b485a81a1d47e351f0ce7"
     end
     on_intel do
-      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.4.1/ai-filesystem-access_0.4.1_linux_amd64.tar.gz"
-      sha256 "288a398da6c82edc07e7eebdae75b431ecb0eb40bef588b2fd7aee5623b07987"
+      url "https://github.com/mborchuk/ai-filesystem-access/releases/download/v0.5.0/ai-filesystem-access_0.5.0_linux_amd64.tar.gz"
+      sha256 "ca1cd3338d08580db5ca75ae9cc1f5532636c90c63483b8390cd61edaa7ec334"
     end
   end
 
