@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Points the formula at a release, using the checksums published with it.
-#   ./update.sh 0.5.0
+#   ./update.sh 0.6.0
 set -euo pipefail
 version="${1:?usage: update.sh <version>}"
 version="${version#v}"
